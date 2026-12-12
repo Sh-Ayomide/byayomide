@@ -12,6 +12,9 @@
 #mobile-cmdk .cmdk-group{padding:8px 8px 4px;font-size:11px;font-weight:600;color:#777;text-transform:uppercase;letter-spacing:.04em}
 #mobile-cmdk .cmdk-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px;border-radius:10px;color:#222;text-decoration:none;font-size:14px;cursor:pointer}
 #mobile-cmdk .cmdk-item:hover,#mobile-cmdk .cmdk-item.active{background:rgba(0,0,0,.05)}
+#mobile-cmdk .cmdk-item .left{display:flex;align-items:center;gap:10px;min-width:0}
+#mobile-cmdk .cmdk-item .ico{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:#555;flex:0 0 16px}
+#mobile-cmdk .cmdk-item .ico svg{width:16px;height:16px;display:block}
 #mobile-cmdk .cmdk-item .hint{font-size:11px;color:#888}
 #mobile-cmdk .cmdk-empty{padding:20px 12px;color:#777;font-size:14px;text-align:center}
 </style>
@@ -57,17 +60,29 @@
   var input=document.getElementById('mobile-cmdk-input');
   var list=document.getElementById('mobile-cmdk-list');
   var btn=document.getElementById('mobile-search-btn');
+  var icons={
+    home:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg>',
+    about:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg>',
+    work:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200Z"/></svg>',
+    projects:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></svg>',
+    resume:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>',
+    blog:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg>',
+    guestbook:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A100.11,100.11,0,0,1,132,228H48a16,16,0,0,1-16-16V128a100,100,0,0,1,200,0ZM216,128a84,84,0,0,0-168,0v84h84A84.09,84.09,0,0,0,216,128Z"/></svg>',
+    github:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>',
+    x:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.29l62.6,98.38-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg>',
+    mail:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></svg>'
+  };
   var items=[
-    {group:'Navigation', label:'Home', href:'/', hint:'/'},
-    {group:'Navigation', label:'Ayomide (About)', href:'/about', hint:'/about'},
-    {group:'Navigation', label:'Work', href:'/work', hint:'/work'},
-    {group:'Navigation', label:'Projects', href:'/projects', hint:'/projects'},
-    {group:'Navigation', label:'Resume', href:'/resume', hint:'/resume'},
-    {group:'Navigation', label:'Blog', href:'/blog', hint:'/blog'},
-    {group:'Navigation', label:'Guestbook', href:'/guestbook', hint:'/guestbook'},
-    {group:'Links', label:'GitHub', href:'https://github.com/Sh-Ayomide', hint:'External'},
-    {group:'Links', label:'X', href:'https://x.com/Abisoye_Bisi', hint:'External'},
-    {group:'Links', label:'Email', href:'mailto:shuaibayomideatanda@gmail.com', hint:'Mail'}
+    {group:'Navigation', label:'Home', href:'/', hint:'/', icon:icons.home},
+    {group:'Navigation', label:'Ayomide (About)', href:'/about', hint:'/about', icon:icons.about},
+    {group:'Navigation', label:'Work', href:'/work', hint:'/work', icon:icons.work},
+    {group:'Navigation', label:'Projects', href:'/projects', hint:'/projects', icon:icons.projects},
+    {group:'Navigation', label:'Resume', href:'/resume', hint:'/resume', icon:icons.resume},
+    {group:'Navigation', label:'Blog', href:'/blog', hint:'/blog', icon:icons.blog},
+    {group:'Navigation', label:'Guestbook', href:'/guestbook', hint:'/guestbook', icon:icons.guestbook},
+    {group:'Links', label:'GitHub', href:'https://github.com/Sh-Ayomide', hint:'External', icon:icons.github},
+    {group:'Links', label:'X', href:'https://x.com/Abisoye_Bisi', hint:'External', icon:icons.x},
+    {group:'Links', label:'Email', href:'mailto:shuaibayomideatanda@gmail.com', hint:'Mail', icon:icons.mail}
   ];
   var activeIndex=0;
   function filtered(){
@@ -81,7 +96,7 @@
     var html='', group='';
     f.forEach(function(it, idx){
       if(it.group!==group){ group=it.group; html+='<div class="cmdk-group">'+group+'</div>'; }
-      html+='<a class="cmdk-item'+(idx===activeIndex?' active':'')+'" href="'+it.href+'" data-idx="'+idx+'"><span>'+it.label+'</span><span class="hint">'+it.hint+'</span></a>';
+      html+='<a class="cmdk-item'+(idx===activeIndex?' active':'')+'" href="'+it.href+'" data-idx="'+idx+'"><span class="left"><span class="ico">'+(it.icon||'')+'</span><span>'+it.label+'</span></span><span class="hint">'+it.hint+'</span></a>';
     });
     list.innerHTML=html;
   }
