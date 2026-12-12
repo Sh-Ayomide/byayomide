@@ -139,8 +139,29 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
 <style data-bottom-nav>
 #mobile-bottom-nav{transition:transform .28s ease,opacity .28s ease;transform:translateY(0);opacity:1}
 #mobile-bottom-nav.hide{transform:translateY(140%);opacity:0;pointer-events:none!important}
+#mobile-cmdk-overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:min(12vh,96px) 16px 16px}
+#mobile-cmdk-overlay.open{display:flex}
+#mobile-cmdk{width:min(640px,100%);background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden}
+#mobile-cmdk .cmdk-head{padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:10px}
+#mobile-cmdk .cmdk-head input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:#111}
+#mobile-cmdk .cmdk-head kbd{font-size:11px;color:#666;border:1px solid rgba(0,0,0,.12);border-bottom-width:2px;padding:2px 6px;border-radius:6px;background:#fafafa}
+#mobile-cmdk .cmdk-body{max-height:min(52vh,420px);overflow:auto;padding:8px}
+#mobile-cmdk .cmdk-group{padding:8px 8px 4px;font-size:11px;font-weight:600;color:#777;text-transform:uppercase;letter-spacing:.04em}
+#mobile-cmdk .cmdk-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px;border-radius:10px;color:#222;text-decoration:none;font-size:14px;cursor:pointer}
+#mobile-cmdk .cmdk-item:hover,#mobile-cmdk .cmdk-item.active{background:rgba(0,0,0,.05)}
+#mobile-cmdk .cmdk-item .hint{font-size:11px;color:#888}
+#mobile-cmdk .cmdk-empty{padding:20px 12px;color:#777;font-size:14px;text-align:center}
 </style>
-<div id="mobile-bottom-nav" class="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:hidden"><div draggable="false" class="relative overflow-hidden border border-black/15 bg-white/35 ring-1 ring-white/20 backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:ring-white/10 pointer-events-auto p-1.5" style="border-radius:9999px;backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04)"><div class="relative z-10 h-full flex flex-row items-center gap-2"><a aria-label="Home" class="text-secondary inline-flex size-10 items-center justify-center rounded-full" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-5"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></a><button type="button" aria-label="Search portfolio" class="text-foreground inline-flex h-10 min-w-30 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium shadow-inner backdrop-blur-md min-[360px]:min-w-40"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>Search</button></div></div></div>
+<div id="mobile-bottom-nav" class="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:hidden"><div draggable="false" class="relative overflow-hidden border border-black/15 bg-white/35 ring-1 ring-white/20 backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:ring-white/10 pointer-events-auto p-1.5" style="border-radius:9999px;backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04)"><div class="relative z-10 h-full flex flex-row items-center gap-2"><a aria-label="Home" class="text-secondary inline-flex size-10 items-center justify-center rounded-full" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-5"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></a><button type="button" id="mobile-search-btn" aria-label="Search portfolio" class="text-foreground inline-flex h-10 min-w-30 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium shadow-inner backdrop-blur-md min-[360px]:min-w-40"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>Search</button></div></div></div>
+<div id="mobile-cmdk-overlay" aria-hidden="true">
+  <div id="mobile-cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-head">
+      <input id="mobile-cmdk-input" type="text" placeholder="Search pages and links..." autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="cmdk-body" id="mobile-cmdk-list"></div>
+  </div>
+</div>
 <script data-bottom-nav>
 (function(){
   var nav=document.getElementById('mobile-bottom-nav'); if(!nav) return;
@@ -150,10 +171,62 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
   window.addEventListener('scroll',function(){
     var y=window.scrollY;
     if(Math.abs(y-lastY) > 6){ hide(); }
-    lastY=y;
-    clearTimeout(t);
-    t=setTimeout(show, 180);
+    lastY=y; clearTimeout(t); t=setTimeout(show, 180);
   },{passive:true});
+
+  var overlay=document.getElementById('mobile-cmdk-overlay');
+  var input=document.getElementById('mobile-cmdk-input');
+  var list=document.getElementById('mobile-cmdk-list');
+  var btn=document.getElementById('mobile-search-btn');
+  var items=[
+    {group:'Navigation', label:'Home', href:'/', hint:'/'},
+    {group:'Navigation', label:'Ayomide (About)', href:'/about', hint:'/about'},
+    {group:'Navigation', label:'Work', href:'/work', hint:'/work'},
+    {group:'Navigation', label:'Projects', href:'/projects', hint:'/projects'},
+    {group:'Navigation', label:'Resume', href:'/resume', hint:'/resume'},
+    {group:'Navigation', label:'Blog', href:'/blog', hint:'/blog'},
+    {group:'Navigation', label:'Guestbook', href:'/guestbook', hint:'/guestbook'},
+    {group:'Links', label:'GitHub', href:'https://github.com/Sh-Ayomide', hint:'External'},
+    {group:'Links', label:'X', href:'https://x.com/Abisoye_Bisi', hint:'External'},
+    {group:'Links', label:'Email', href:'mailto:shuaibayomideatanda@gmail.com', hint:'Mail'}
+  ];
+  var activeIndex=0;
+  function filtered(){
+    var q=(input.value||'').toLowerCase().trim();
+    return items.filter(function(it){ return !q || it.label.toLowerCase().indexOf(q)>-1 || it.hint.toLowerCase().indexOf(q)>-1 || it.group.toLowerCase().indexOf(q)>-1; });
+  }
+  function render(){
+    var f=filtered();
+    if(activeIndex>=f.length) activeIndex=Math.max(0,f.length-1);
+    if(!f.length){ list.innerHTML='<div class="cmdk-empty">No results found.</div>'; return; }
+    var html='', group='';
+    f.forEach(function(it, idx){
+      if(it.group!==group){ group=it.group; html+='<div class="cmdk-group">'+group+'</div>'; }
+      html+='<a class="cmdk-item'+(idx===activeIndex?' active':'')+'" href="'+it.href+'" data-idx="'+idx+'"><span>'+it.label+'</span><span class="hint">'+it.hint+'</span></a>';
+    });
+    list.innerHTML=html;
+  }
+  function openCmdk(){
+    overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+    input.value=''; activeIndex=0; render();
+    setTimeout(function(){ input.focus(); }, 20);
+  }
+  function closeCmdk(){
+    overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
+  }
+  btn && btn.addEventListener('click', function(e){ e.preventDefault(); openCmdk(); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closeCmdk(); });
+  input.addEventListener('input', function(){ activeIndex=0; render(); });
+  document.addEventListener('keydown', function(e){
+    var open=overlay.classList.contains('open');
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); open?closeCmdk():openCmdk(); return; }
+    if(!open) return;
+    var f=filtered();
+    if(e.key==='Escape'){ e.preventDefault(); closeCmdk(); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); activeIndex=Math.min(activeIndex+1, Math.max(0,f.length-1)); render(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); activeIndex=Math.max(activeIndex-1,0); render(); }
+    else if(e.key==='Enter'){ var el=list.querySelector('.cmdk-item.active'); if(el){ e.preventDefault(); closeCmdk(); window.location.href=el.getAttribute('href'); } }
+  });
 })();
 </script>
 </body></html>
