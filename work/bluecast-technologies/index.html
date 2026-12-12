@@ -1,1 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/work/taxstreem-technologies/"><link rel="canonical" href="/work/taxstreem-technologies/"><title>Redirecting...</title></head><body><p>Redirecting to <a href="/work/taxstreem-technologies/">/work/taxstreem-technologies/</a>...</p><script>location.replace("/work/taxstreem-technologies/");</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/work/taxstreem-technologies/"><link rel="canonical" href="/work/taxstreem-technologies/"><title>Redirecting...</title></head><body><p>Redirecting to <a href="/work/taxstreem-technologies/">/work/taxstreem-technologies/</a>...</p><script>location.replace("/work/taxstreem-technologies/");</script>
+<style data-bottom-nav>
+#site-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:100%;transform:translateY(0);opacity:1;transition:transform .28s ease,opacity .28s ease}
+#site-bottom-nav.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+#site-bottom-nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.35);backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);pointer-events:none}
+#site-bottom-nav .inner{margin:0 auto;display:flex;min-height:3.5rem;width:100%;max-width:var(--portfolio-content-width);align-items:center;justify-content:center;gap:1.875rem;padding:0 1.25rem calc(15px + env(safe-area-inset-bottom));padding-top:0;font-size:.875rem;font-weight:500}
+@media (min-width:640px){#site-bottom-nav .inner{gap:1.875rem;padding:0 0 calc(15px + env(safe-area-inset-bottom))}}
+#site-bottom-nav a{color:#666;text-decoration:none;transition:color .2s ease}
+#site-bottom-nav a:hover{color:#111}
+#site-bottom-nav a.active{color:#111;font-weight:600}
+@media (min-width:640px){#site-bottom-nav{display:none!important}}
+</style>
+<nav id="site-bottom-nav" aria-label="Primary">
+  <div class="inner">
+    <a href="/" data-nav="/">Home</a>
+    <a href="/about" data-nav="/about">Ayomide</a>
+    <a href="/work" data-nav="/work">Work</a>
+    <a href="/projects" data-nav="/projects">Projects</a>
+    <a href="/resume" data-nav="/resume">Resume</a>
+  </div>
+</nav>
+<script data-bottom-nav>
+(function(){
+  var nav=document.getElementById('site-bottom-nav'); if(!nav) return;
+  var path=location.pathname.replace(/\/$/,'')||'/';
+  nav.querySelectorAll('a[data-nav]').forEach(function(a){
+    var p=a.getAttribute('data-nav').replace(/\/$/,'')||'/';
+    if(p===path || (p!=='/' && path.indexOf(p)===0)) a.classList.add('active');
+  });
+  var t=null,lastY=window.scrollY;
+  function show(){nav.classList.remove('hide');}
+  function hide(){nav.classList.add('hide');}
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(Math.abs(y-lastY) > 6){ hide(); }
+    lastY=y;
+    clearTimeout(t);
+    t=setTimeout(show, 180);
+  },{passive:true});
+})();
+</script>
+</body></html>
