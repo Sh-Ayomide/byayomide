@@ -137,33 +137,13 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
 </script>
 
 <style data-bottom-nav>
-#site-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:100%;transform:translateY(0);opacity:1;transition:transform .28s ease,opacity .28s ease}
-#site-bottom-nav.hide{transform:translateY(110%);opacity:0;pointer-events:none}
-#site-bottom-nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.35);backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);pointer-events:none}
-#site-bottom-nav .inner{margin:0 auto;display:flex;min-height:3.5rem;width:100%;max-width:var(--portfolio-content-width);align-items:center;justify-content:center;gap:1.875rem;padding:0 1.25rem calc(15px + env(safe-area-inset-bottom));padding-top:0;font-size:.875rem;font-weight:500}
-@media (min-width:640px){#site-bottom-nav .inner{gap:1.875rem;padding:0 0 calc(15px + env(safe-area-inset-bottom))}}
-#site-bottom-nav a{color:#666;text-decoration:none;transition:color .2s ease}
-#site-bottom-nav a:hover{color:#111}
-#site-bottom-nav a.active{color:#111;font-weight:600}
-@media (min-width:640px){#site-bottom-nav{display:none!important}}
+#mobile-bottom-nav{transition:transform .28s ease,opacity .28s ease;transform:translateY(0);opacity:1}
+#mobile-bottom-nav.hide{transform:translateY(140%);opacity:0;pointer-events:none!important}
 </style>
-<nav id="site-bottom-nav" aria-label="Primary">
-  <div class="inner">
-    <a href="/" data-nav="/">Home</a>
-    <a href="/about" data-nav="/about">Ayomide</a>
-    <a href="/work" data-nav="/work">Work</a>
-    <a href="/projects" data-nav="/projects">Projects</a>
-    <a href="/resume" data-nav="/resume">Resume</a>
-  </div>
-</nav>
+<div id="mobile-bottom-nav" class="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:hidden"><div draggable="false" class="relative overflow-hidden border border-black/15 bg-white/35 ring-1 ring-white/20 backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:ring-white/10 pointer-events-auto p-1.5" style="border-radius:9999px;backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04)"><div class="relative z-10 h-full flex flex-row items-center gap-2"><a aria-label="Home" class="text-secondary inline-flex size-10 items-center justify-center rounded-full" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-5"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></a><button type="button" aria-label="Search portfolio" class="text-foreground inline-flex h-10 min-w-30 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium shadow-inner backdrop-blur-md min-[360px]:min-w-40"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>Search</button></div></div></div>
 <script data-bottom-nav>
 (function(){
-  var nav=document.getElementById('site-bottom-nav'); if(!nav) return;
-  var path=location.pathname.replace(/\/$/,'')||'/';
-  nav.querySelectorAll('a[data-nav]').forEach(function(a){
-    var p=a.getAttribute('data-nav').replace(/\/$/,'')||'/';
-    if(p===path || (p!=='/' && path.indexOf(p)===0)) a.classList.add('active');
-  });
+  var nav=document.getElementById('mobile-bottom-nav'); if(!nav) return;
   var t=null,lastY=window.scrollY;
   function show(){nav.classList.remove('hide');}
   function hide(){nav.classList.add('hide');}
