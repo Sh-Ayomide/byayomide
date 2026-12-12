@@ -29,7 +29,23 @@
 #mobile-cmdk .cmdk-item .hint{font-size:11px;color:#888}
 #mobile-cmdk .cmdk-empty{padding:20px 12px;color:#777;font-size:14px;text-align:center}
 </style>
-<div id="mobile-bottom-nav" class="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:hidden"><div draggable="false" class="relative overflow-hidden border border-black/15 bg-white/35 ring-1 ring-white/20 backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:ring-white/10 pointer-events-auto p-1.5" style="border-radius:9999px;backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04)"><div class="relative z-10 h-full flex flex-row items-center gap-2"><a aria-label="Home" class="text-secondary inline-flex size-10 items-center justify-center rounded-full" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-5"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></a><button type="button" id="mobile-search-btn" aria-label="Search portfolio" class="text-foreground inline-flex h-10 min-w-30 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium shadow-inner backdrop-blur-md min-[360px]:min-w-40"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>Search</button></div></div></div>
+<div id="mobile-bottom-nav" class="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:hidden">
+  <div draggable="false" class="relative overflow-hidden border border-black/15 bg-white/35 ring-1 ring-white/20 backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:ring-white/10 pointer-events-auto p-1.5" style="border-radius:9999px;backdrop-filter:blur(28px) saturate(1.8) contrast(1.04);-webkit-backdrop-filter:blur(28px) saturate(1.8) contrast(1.04)">
+    <div class="relative z-10 h-full flex flex-row items-center gap-2">
+      <a aria-label="Home" class="text-secondary inline-flex size-10 items-center justify-center rounded-full" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-5">
+          <path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path>
+        </svg>
+      </a>
+      <button type="button" id="mobile-search-btn" aria-label="Search portfolio" class="text-foreground inline-flex h-10 min-w-30 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium shadow-inner backdrop-blur-md min-[360px]:min-w-40">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4">
+          <path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path>
+        </svg>
+        Search
+      </button>
+    </div>
+  </div>
+</div>
 <div id="mobile-cmdk-overlay" aria-hidden="true">
   <div id="mobile-cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmdk-head">
@@ -82,14 +98,6 @@
       html+='<a class="cmdk-item'+(idx===activeIndex?' active':'')+'" href="'+it.href+'" data-idx="'+idx+'"><span>'+it.label+'</span><span class="hint">'+it.hint+'</span></a>';
     });
     list.innerHTML=html;
-  }
-  function openCmdk(){
-    overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
-    input.value=''; activeIndex=0; render();
-    setTimeout(function(){ input.focus(); }, 20);
-  }
-  function closeCmdk(){
-    overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
   }
   function openCmdk(){
     overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
