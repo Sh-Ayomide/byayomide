@@ -16,9 +16,10 @@
 <style data-bottom-nav>
 #mobile-bottom-nav{transition:transform .28s ease,opacity .28s ease;transform:translateY(0);opacity:1}
 #mobile-bottom-nav.hide{transform:translateY(140%);opacity:0;pointer-events:none!important}
-#mobile-cmdk-overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:min(12vh,96px) 16px 16px}
-#mobile-cmdk-overlay.open{display:flex}
-#mobile-cmdk{width:min(640px,100%);background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden}
+#mobile-cmdk-overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:min(12vh,96px) 16px 16px;opacity:0;pointer-events:none;transition:opacity .22s ease}
+#mobile-cmdk-overlay.open{opacity:1;pointer-events:auto}
+#mobile-cmdk{width:min(640px,100%);background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.1);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden;transform:translateY(-10px) scale(.98);opacity:.96;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+#mobile-cmdk-overlay.open #mobile-cmdk{transform:translateY(0) scale(1);opacity:1}
 #mobile-cmdk .cmdk-head{padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:10px}
 #mobile-cmdk .cmdk-head input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:#111}
 #mobile-cmdk .cmdk-head kbd{font-size:11px;color:#666;border:1px solid rgba(0,0,0,.12);border-bottom-width:2px;padding:2px 6px;border-radius:6px;background:#fafafa}
