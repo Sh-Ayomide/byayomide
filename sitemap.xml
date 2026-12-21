@@ -63,11 +63,7 @@
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
-<url>
-<loc>https://www.ayomideshuaib.site/projects/retriev</loc>
-<changefreq>monthly</changefreq>
-<priority>0.7</priority>
-</url>
+
 <url>
 <loc>https://www.ayomideshuaib.site/projects/nexdocs</loc>
 <changefreq>monthly</changefreq>
@@ -80,6 +76,11 @@
 </url>
 <url>
 <loc>https://www.ayomideshuaib.site/work/sixtysix-technologies</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://www.ayomideshuaib.site/projects/foundry/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
