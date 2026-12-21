@@ -214,7 +214,7 @@ requirements.txt</code></pre>
     overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
     input.value=''; activeIndex=0; render();
     show();
-    setTimeout(function(){ input.focus(); }, 20);
+    setTimeout(function(){ /* /* input.focus() */; */ }, 20);
   }
   function closeCmdk(){
     overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
