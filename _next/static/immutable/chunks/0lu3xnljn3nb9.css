@@ -23,3 +23,6 @@ header nav a{font-weight:500 !important;}
 .nav-logo-link{transition:none !important; animation:none !important; transform:none !important;}
 .nav-logo-link img{transition:opacity .15s ease !important; animation:none !important; opacity:.45; transform:none !important; display:block;}
 .nav-logo-link:hover img{opacity:1; transform:none !important;}
+
+/* nav-right override */
+header nav{margin-left:auto;margin-right:20px;}
