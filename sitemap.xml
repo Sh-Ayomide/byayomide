@@ -59,13 +59,13 @@
 </url>
 
 <url>
-<loc>https://www.ayomideshuaib.site/projects/workpulse</loc>
+<loc>https://www.ayomideshuaib.site/projects/dbt-catalog-rag-assistant</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 
 <url>
-<loc>https://www.ayomideshuaib.site/projects/nexdocs</loc>
+<loc>https://www.ayomideshuaib.site/projects/covid-etl-airflow</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
@@ -81,6 +81,16 @@
 </url>
 <url>
 <loc>https://www.ayomideshuaib.site/projects/foundry/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://www.ayomideshuaib.site/projects/ledger-dq-suite/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://www.ayomideshuaib.site/projects/covid-etl-airflow/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
