@@ -23,3 +23,9 @@ header nav a{font-weight:500 !important;}
 .nav-logo-link{transition:none !important; animation:none !important; transform:none !important;}
 .nav-logo-link img{transition:opacity .15s ease !important; animation:none !important; opacity:.45; transform:none !important; display:block;}
 .nav-logo-link:hover img{opacity:1; transform:none !important;}
+
+/* table responsive */
+.page-content table{width:100%; border-collapse:collapse;}
+.page-content .overflow-x-auto{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.page-content img,.page-content video,.page-content iframe{max-width:100%; height:auto;}
+.page-content pre{max-width:100%; overflow-x:auto;}
