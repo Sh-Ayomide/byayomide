@@ -28,4 +28,7 @@ header nav a{font-weight:500 !important;}
 header nav{margin-left:auto;margin-right:20px;}
 
 .gb-like{color:inherit}
-.gb-like:hover,.gb-like[data-liked="1"]{color:#F43F5E !important}
+.gb-like[data-liked="1"]{color:#F43F5E !important}
+@media (hover: hover) and (pointer: fine) {
+  .gb-like:hover{color:#F43F5E !important; transform:scale(1.1)}
+}
