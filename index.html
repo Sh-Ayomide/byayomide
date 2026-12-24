@@ -597,7 +597,7 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
     // Set this to your Cloudflare Worker URL for official GitHub GraphQL data (recommended).
     // Example: 'https://github-activity.YOURNAME.workers.dev'
     var GH_ACTIVITY_ENDPOINT = 'https://portfolio-web.ayomidewasiushuaib.workers.dev';
-    var endpoint = (root && root.getAttribute('data-gh-endpoint')) || GH_ACTIVITY_ENDPOINT || '';
+    var endpoint = (container && container.getAttribute && container.getAttribute('data-gh-endpoint')) || GH_ACTIVITY_ENDPOINT || '';
     var official = endpoint ? fetch(endpoint, {headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }) : Promise.reject(new Error('no endpoint'));
     official.catch(function(){ return null; }).then(function(data){
