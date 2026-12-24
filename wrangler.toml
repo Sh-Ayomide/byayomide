@@ -1,4 +1,4 @@
-name = "gh-activity"
+name = "portfolio-web"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 
