@@ -170,6 +170,14 @@
     else if(e.key==='ArrowUp'){ e.preventDefault(); activeIndex=Math.max(activeIndex-1,0); render(); }
     else if(e.key==='Enter'){ var el=list.querySelector('.cmdk-item.active'); if(el){ e.preventDefault(); closeCmdk(); window.location.href=el.getAttribute('href'); } }
   });
+
+  return true;
+  }
+  function boot(){ if(!init()) setTimeout(boot, 300); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  setTimeout(boot, 500);
+  setTimeout(boot, 1500);
+  setInterval(function(){ if(!document.getElementById('mobile-bottom-nav')){ __bound=false; boot(); } }, 1200);
 })();
 </script>
 
