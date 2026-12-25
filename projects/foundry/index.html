@@ -269,7 +269,9 @@
   }
   function openCmdk(){
     overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
-    input.value=''; activeIndex=0; render();
+    input.value='';
+    activeIndex=(function(){ var cp=(window.location.pathname||'/').replace(/\/+$/,'')||'/'; for(var ci=0;ci<items.length;ci++){ var ch=(items[ci].href||'').replace(/\/+$/,'')||'/'; if(ch.charAt(0)==='/' && (cp===ch || (ch!=='/' && cp.indexOf(ch+'/')===0))) return ci; } return 0; })();
+    render();
     show();
     /* keyboard opens on tap */
   }
