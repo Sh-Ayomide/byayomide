@@ -749,4 +749,160 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
   else { collapse(); setTimeout(collapse,300); setTimeout(collapse,1200); }
 })();
 </script>
+
+<script data-hero-slideshow>
+(function(){
+  var SLIDE_COUNT = 20;
+  var INTERVAL_MS = 12000;
+  var BASE = '/profile/hero-slides/slide-';
+  var cache = {};      // index -> HTMLImageElement (detached preloads)
+  var missing = {};    // index -> true
+  var current = -1;    // index currently shown (-1 = fallback hero image)
+  var shownEl = null;
+  var timer = null;
+  var inView = true;
+  var stack = null;
+  var container = null;
+  var observing = false;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function srcFor(i){ return BASE + pad(i + 1) + '.jpg'; }
+
+  function findContainer(){
+    var img = document.querySelector('img[alt="Portfolio header image"]');
+    if(!img) return null;
+    var box = img.parentElement;
+    return (box && box.classList.contains('overflow-hidden')) ? box : img.parentElement;
+  }
+
+  function ensureStack(){
+    container = findContainer();
+    if(!container) return null;
+    stack = container.querySelector('[data-hero-slides]');
+    if(!stack){
+      stack = document.createElement('div');
+      stack.setAttribute('data-hero-slides', '');
+      stack.style.cssText = 'position:absolute;inset:0;';
+      // Insert before the dark overlay div (last child) if present, else append
+      var overlay = container.querySelector('.pointer-events-none.absolute.inset-0');
+      if(overlay && overlay.parentElement === container){
+        container.insertBefore(stack, overlay);
+      } else {
+        container.appendChild(stack);
+      }
+      shownEl = null;
+      if(current >= 0 && cache[current]){
+        showEl(cache[current], true);
+      }
+    }
+    return stack;
+  }
+
+  function loadSlide(i, cb){
+    if(cache[i]) return cb(cache[i]);
+    if(missing[i]) return cb(null);
+    var im = new Image();
+    im.alt = '';
+    im.setAttribute('aria-hidden', 'true');
+    im.className = 'object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none';
+    im.style.cssText = 'position:absolute;inset:0;height:100%;width:100%;opacity:0;object-position:center bottom;';
+    im.onload = function(){ cache[i] = im; cb(im); };
+    im.onerror = function(){ missing[i] = true; cb(null); };
+    im.src = srcFor(i);
+  }
+
+  function nextLoadable(from){
+    for(var k = 1; k <= SLIDE_COUNT; k++){
+      var idx = (from + k) % SLIDE_COUNT;
+      if(!missing[idx]) return idx;
+    }
+    return -1;
+  }
+
+  function showEl(el, instant){
+    if(!stack || !el) return;
+    if(shownEl !== el){
+      stack.appendChild(el);
+      // Force reflow so the opacity transition runs from 0
+      void el.offsetWidth;
+      el.style.opacity = instant ? '1' : '';
+      el.style.opacity = '1';
+    }
+    var prev = shownEl;
+    shownEl = el;
+    if(prev && prev !== el){
+      prev.style.opacity = '0';
+      setTimeout(function(){
+        if(prev.parentElement === stack && prev !== shownEl) prev.remove();
+      }, 800);
+    }
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    timer = setTimeout(tick, INTERVAL_MS);
+  }
+
+  function tick(){
+    if(document.hidden || !inView){ schedule(); return; }
+    if(current < 0){ schedule(); return; }
+    var nxt = nextLoadable(current);
+    if(nxt < 0 || nxt === current){ schedule(); return; }
+    loadSlide(nxt, function(el){
+      if(!el){ schedule(); return; }
+      current = nxt;
+      ensureStack();
+      showEl(el, false);
+      schedule();
+    });
+  }
+
+  function start(){
+    // Gate on slide-01: if the slide files have not been dropped in yet,
+    // keep showing the existing hero-banner.png fallback untouched.
+    loadSlide(0, function(first){
+      if(!first) return;
+      ensureStack();
+      current = 0;
+      showEl(first, true);
+      schedule();
+      // Keep building the stack if hydration/streaming wipes it, briefly
+      try {
+        var mo = new MutationObserver(function(){
+          var box = findContainer();
+          if(box && !box.querySelector('[data-hero-slides]')){
+            ensureStack();
+            if(current >= 0 && cache[current]) showEl(cache[current], true);
+          }
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+        setTimeout(function(){ try { mo.disconnect(); } catch(e) {} }, 6000);
+      } catch(e) {}
+    });
+  }
+
+  function watchVisibility(){
+    try {
+      var host = findContainer();
+      if(!host) return;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ inView = en.isIntersecting; });
+      }, { threshold: 0 });
+      io.observe(host);
+    } catch(e) {}
+  }
+
+  function boot(){
+    ensureStack();
+    watchVisibility();
+    start();
+  }
+
+  var tries = 0;
+  (function retry(){
+    if(findContainer()){ boot(); return; }
+    if(++tries < 20) setTimeout(retry, 250);
+  })();
+})();
+</script>
 </body></html>
