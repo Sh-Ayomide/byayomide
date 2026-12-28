@@ -17,7 +17,7 @@
 .picstrip{margin:32px 0 0;overflow:hidden;position:relative}
 .picstrip-track{display:flex;width:max-content;animation:picstrip-scroll 48s linear infinite}
 .picstrip:hover .picstrip-track{animation-play-state:paused}
-.picstrip figure{width:clamp(200px,24vw,290px);aspect-ratio:290/400;margin-right:4px;flex:none;overflow:hidden}
+.picstrip figure{width:clamp(200px,24vw,290px);aspect-ratio:290/400;margin-right:0px;flex:none;overflow:hidden}
 .picstrip img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes picstrip-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.picstrip-track{animation:none}}
